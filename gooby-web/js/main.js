@@ -83,4 +83,12 @@
       if (target) target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
     });
   });
+
+  // Sin mouse (celular): el ícono de cada tarjeta se anima mientras la tarjeta está en pantalla.
+  if (!reduce && 'IntersectionObserver' in window && !window.matchMedia('(hover: hover)').matches) {
+    var cardObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.target.classList.toggle('is-inview', e.isIntersecting); });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.card').forEach(function (c) { cardObserver.observe(c); });
+  }
 })();
