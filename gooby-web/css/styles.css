@@ -65,10 +65,9 @@ h1,h2,h3,p{margin:0}
 /* Hero (layout A: foto a la derecha, hasta 1023 px) */
 .hero{position:relative}
 .hero__inner{position:relative;padding-top:clamp(34px,calc(24.1422px + 2.5276vw),50px)}
-.kicker{font-family:var(--font-heading);font-weight:600;font-size:clamp(12px,calc(10.8962px + 0.283vw),15px);letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px;max-width:55%;position:relative;z-index:2}
 .hero__title{position:relative;z-index:2;font-family:var(--font-heading);font-weight:700;font-size:clamp(37.5px,calc(23.6374px + 3.5545vw),60px);line-height:1.14;letter-spacing:-.025em;width:5.4em;margin-top:clamp(40px,calc(33.8389px + 1.5798vw),50px)}
 .hero__photo{position:absolute;right:0;top:clamp(34px,calc(24.1422px + 2.5276vw),50px);width:clamp(190px,calc(103.7441px + 22.1169vw),330px);z-index:1;pointer-events:none}
-.hero__photo img{width:100%}
+.hero__photo img{width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 62%,transparent 98%);mask-image:linear-gradient(#000 62%,transparent 98%)}
 .hero__copy{position:relative;z-index:2;margin-top:clamp(44px,calc(27.981px + 4.1074vw),70px);padding-left:5px;padding-right:5px}
 .hero__copy p{font-size:clamp(17px,calc(13.9194px + 0.7899vw),22px);line-height:1.3;margin-bottom:22px;max-width:36ch}
 .hero__copy .btn{margin-top:14px;width:100%;flex-direction:row-reverse;font-size:20px;height:54px}
@@ -145,6 +144,7 @@ h1,h2,h3,p{margin:0}
 .legal__text{font-size:clamp(17px,calc(16.2642px + 0.1887vw),19px);line-height:1.65;color:#f1f1f1}
 .legal__text h2{font-family:var(--font-heading);font-weight:700;font-size:clamp(20px,calc(18.5283px + 0.3774vw),24px);line-height:1.3;color:var(--cyan);margin:2.2em 0 .6em}
 .legal__text h2:first-child{margin-top:0}
+.legal__text h3{font-family:var(--font-heading);font-weight:700;font-size:clamp(18px,calc(17px + 0.25vw),20px);line-height:1.3;color:#fff;margin:1.6em 0 .5em}
 .legal__text p{margin:0 0 1em}
 .legal__text ul,.legal__text ol{margin:0 0 1em;padding-left:1.4em}
 .legal__text li{margin-bottom:.45em}
@@ -156,7 +156,6 @@ h1,h2,h3,p{margin:0}
 @media (min-width:600px){
   .hero__copy .btn{width:auto;flex-direction:row;font-size:clamp(17px,calc(14.1631px + 0.4728vw),19px);height:clamp(54px,calc(48.3262px + 0.9456vw),58px)}
   .hero__copy p{max-width:34em}
-  .kicker{max-width:none}
   .cta-card{padding-inline:40px}
 }
 
@@ -190,12 +189,11 @@ h1,h2,h3,p{margin:0}
 /* >= 1024: hero con la foto al costado (layout del mockup), arrow-list con ritmo de escritorio */
 @media (min-width:1024px){
   .hero__inner{padding-top:clamp(64px,calc(-22.5352px + 8.4507vw),100px);min-height:clamp(520px,calc(231.5493px + 28.169vw),640px)}
-  .kicker{font-size:clamp(13px,calc(8.1925px + 0.4695vw),15px);margin-bottom:clamp(16px,calc(1.5775px + 1.4085vw),22px)}
   .hero__title{font-size:clamp(42px,calc(-10.8826px + 5.1643vw),64px);line-height:1.2;width:auto;margin-top:0;letter-spacing:-.03em}
   .hero__title .accent{display:block}
-  /* La foto se apoya abajo y baja hasta quedar detrás de las tarjetas de Experiencias (como en el mockup):
-     el corte esfumado de la cintura queda tapado por las tarjetas, que son semitransparentes. */
-  .hero__photo{top:auto;right:calc(var(--pad) - clamp(20px,calc(110px - 6vw),50px));bottom:calc(-1 * clamp(272px,calc(166.2px + 10.33vw),316px));width:clamp(567px,calc(220.8px + 33.8vw),711px);max-width:none}
+  /* La foto original (PNG con alfa) sigue hacia abajo detrás de las tarjetas de Experiencias, como en el mockup;
+     el corte inferior se esfuma con una máscara y las tarjetas (semitransparentes) quedan por encima. */
+  .hero__photo{top:clamp(-60px,calc(-2.5vw),-20px);bottom:auto;right:calc(var(--pad) - clamp(20px,calc(110px - 6vw),50px));width:clamp(567px,60vw,876px);max-width:none}
   .hero__copy{margin-top:clamp(32px,calc(7.9624px + 2.3474vw),42px);padding:0}
   .hero__copy p{font-size:clamp(18px,calc(5.9812px + 1.1737vw),23px);line-height:1.4;max-width:22em;margin-bottom:clamp(22px,calc(2.77px + 1.8779vw),30px)}
   .hero__copy .btn{font-size:clamp(17px,calc(12.1925px + 0.4695vw),19px);height:clamp(54px,calc(37.1737px + 1.6432vw),61px)}
