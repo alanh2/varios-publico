@@ -83,8 +83,8 @@ h1,h2,h3,p{margin:0}
 .cards{list-style:none;display:grid;gap:clamp(22px,calc(21.2642px + 0.1887vw),24px);margin-top:clamp(34px,calc(25.1698px + 2.2642vw),58px);padding-inline:3px}
 @property --spin{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes card-spin{to{--spin:360deg}}
-.card{--g:conic-gradient(from var(--spin),var(--magenta),var(--blue),var(--cyan),var(--blue),var(--magenta));animation:card-spin 5s linear infinite;position:relative;background:rgba(0,0,0,.6);border-radius:clamp(26px,calc(24.5283px + 0.3774vw),30px);padding:34px 26px 40px;text-align:center;display:flex;flex-direction:column;align-items:center}
-.card--b{animation-delay:-2.5s}
+.card{--g:conic-gradient(from var(--spin),var(--magenta),var(--blue),var(--cyan),var(--blue),var(--magenta));animation:card-spin 3s linear infinite;position:relative;background:rgba(0,0,0,.6);border-radius:clamp(26px,calc(24.5283px + 0.3774vw),30px);padding:34px 26px 40px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.card--b{animation-delay:-1.5s}
 @media (prefers-reduced-motion:reduce){.card{animation:none}}
 @keyframes icon-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 @keyframes icon-neon{0%,100%{filter:drop-shadow(0 0 3px var(--cyan))}50%{filter:drop-shadow(0 0 10px var(--magenta)) drop-shadow(0 0 22px var(--cyan))}}
